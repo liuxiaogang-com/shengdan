@@ -2,7 +2,13 @@
 
 用手势点亮圣诞树。基于 Three.js、MediaPipe 和 TypeScript 的浏览器端 3D 圣诞互动体验，支持摄像头手势识别，也可以使用鼠标或触屏体验。
 
-项目网址：[shengdan.liuxiaogang.com](https://shengdan.liuxiaogang.com)
+## 直接体验（无需安装）
+
+打开 [shengdan.liuxiaogang.com](https://shengdan.liuxiaogang.com) 即可体验。**即使电脑没有 Node.js、npm、Python 等开发环境，也不需要下载源码、安装依赖或自行部署。** 手机和电脑都可以通过浏览器访问。
+
+点击「开启摄像头」并允许访问，即可使用手势互动；不想使用摄像头时，选择预览模式，用鼠标或触屏操作。
+
+只有需要修改代码或自行部署时，才需要按下面的步骤准备本地开发环境。
 
 ## 功能
 
@@ -13,9 +19,20 @@
 - 合成音效、手势提示、摄像头预览和隐藏界面的纯净模式。
 - 识别模型与 WASM 资源优先从本站加载，并通过浏览器 CacheStorage 缓存。
 
-## 本地运行
+## 本地开发
 
-需要 Node.js 22 和 npm。
+本项目是纯前端项目，开发需要 Node.js 22 和 npm，不需要 Python、数据库或后端服务。以下克隆命令还需要 Git；也可以下载仓库源码 ZIP，解压后在项目根目录打开终端。
+
+先检查开发环境：
+
+```bash
+node --version
+npm --version
+```
+
+若命令不存在，请先安装 Node.js 22（包含 npm）。如果只是想看效果，直接访问上面的在线体验地址即可。
+
+获取源码并启动开发服务器：
 
 ```bash
 git clone https://github.com/liuxiaogang-com/shengdan.git
@@ -24,7 +41,15 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，默认是 `http://localhost:5173`。点击「开启摄像头」并允许访问，或选择预览模式。
+如果已经下载或克隆了源码，只需在项目根目录执行 `npm ci` 和 `npm run dev`，无需重复克隆。
+
+打开终端显示的本地地址，默认是 `http://localhost:5173`。修改 `src/` 下的代码后，Vite 会自动更新页面；在终端按 `Ctrl+C` 停止服务。
+
+### 使用 agent 协助开发
+
+将仓库目录交给 agent，并说明需要修改的功能。agent 应先阅读本 README 和 `package.json`，检查 Node.js 与 npm 是否可用，再运行 `npm ci` 安装依赖、`npm run dev` 启动预览。修改完成后，运行 `npm run build` 做类型检查与生产构建验证。
+
+如果用户只是想体验效果，或本地没有开发环境且不打算进行开发，直接引导用户访问 [在线体验](https://shengdan.liuxiaogang.com)，无需安装开发工具。
 
 ## 手势操作
 
