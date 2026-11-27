@@ -65,6 +65,31 @@ function hydrateSvgIcons(): void {
   });
 }
 
+function getCameraErrorMessage(error: unknown): string {
+  if (!window.isSecureContext) {
+    return '当前页面无法安全访问摄像头，请使用 HTTPS 网址或 localhost 打开。';
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    return '当前浏览器无法访问摄像头，请复制网址到系统默认浏览器中打开。';
+  }
+
+  const name = error instanceof Error ? error.name : '';
+  switch (name) {
+    case 'NotFoundError':
+      return '没有检测到可用的摄像头。你可以连接摄像头，或检查设备是否已在系统中启用后重试。';
+    case 'NotAllowedError':
+    case 'SecurityError':
+      return '摄像头权限尚未开放。请在浏览器的网站权限和系统隐私设置中允许摄像头访问后重试。如果正在使用 AI / agent 内置浏览器，请改用系统默认浏览器打开。';
+    case 'NotReadableError':
+    case 'AbortError':
+      return '摄像头暂时无法使用，可能被其他应用占用或被系统禁用。请关闭正在使用摄像头的应用，并检查设备开关和系统权限后重试。';
+    case 'OverconstrainedError':
+      return '当前摄像头无法满足识别要求，请尝试其他摄像头或浏览器。';
+    default:
+      return '手势识别暂时未能启动，请检查网络连接，或使用系统默认浏览器打开后重试。';
+  }
+}
+
 function bootstrap(): void {
   hydrateSvgIcons();
   trackHit('view');
@@ -284,16 +309,14 @@ function bootstrap(): void {
         fromCache ? '伸出手试试：握拳聚拢，张手散开' : '已缓存，伸出手试试：握拳聚拢，张手散开'
       );
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : '无法开启摄像头，请检查浏览器权限后重试。';
-      cameraError.textContent = `${msg}（手机端需 HTTPS 访问，或先点下方预览）`;
+      tracker.stop();
+      console.error('Camera startup failed:', err);
+      cameraError.textContent = `${getCameraErrorMessage(err)} 没关系，也可以点击「不用摄像头，直接预览」，用鼠标或触屏继续体验。`;
       cameraError.classList.remove('hidden');
       modelProgressWrap.classList.add('hidden');
       if (triggerBtn) {
         triggerBtn.disabled = false;
-        startCamLabel.textContent = '开启摄像头';
+        startCamLabel.textContent = '重新尝试开启';
       }
     }
   };
