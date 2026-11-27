@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist.zip
+*.tsbuildinfo
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Unused MediaPipe module variant (the app loads SIMD / non-SIMD variants)
+/public/wasm/vision_wasm_module_internal.js
+/public/wasm/vision_wasm_module_internal.wasm

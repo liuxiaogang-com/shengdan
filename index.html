@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Merry Christmas · 圣诞手势互动</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <header class="top-hud">
+        <div class="brand-card">
+          <h1 class="brand-title">Merry Christmas</h1>
+          <p class="brand-sub">手势互动圣诞树</p>
+        </div>
+
+        <div class="top-controls">
+          <div class="theme-pills" id="theme-pills" aria-label="主题切换">
+            <button class="theme-pill active" data-theme="classic">
+              <span class="dot dot-classic"></span><span>经典红金</span>
+            </button>
+            <button class="theme-pill" data-theme="frost">
+              <span class="dot dot-frost"></span><span>冰雪极光</span>
+            </button>
+            <button class="theme-pill" data-theme="champagne">
+              <span class="dot dot-champagne"></span><span>香槟星辰</span>
+            </button>
+          </div>
+
+          <div class="icon-actions">
+            <button class="icon-btn" id="btn-sound" title="声音开关" aria-label="声音开关">
+              <span id="sound-icon" data-icon="volumeOn"></span>
+            </button>
+            <button class="icon-btn" id="btn-guide-toggle" title="手势说明" aria-label="手势说明">
+              <span data-icon="help"></span>
+            </button>
+            <button class="icon-btn" id="btn-clean-mode" title="隐藏界面" aria-label="隐藏界面">
+              <span data-icon="cleanMode"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quiet Minimal Status Bar -->
+      <div class="gesture-banner" id="gesture-banner">
+        <span class="gesture-banner-icon" id="banner-icon" data-icon="sparkles"></span>
+        <span class="gesture-banner-text" id="banner-text">伸出手试试操作</span>
+      </div>
+
+      <!-- Gesture Guide Panel -->
+      <aside class="gesture-guide" id="gesture-guide">
+        <div class="guide-header">
+          <span>手势说明</span>
+          <div class="guide-header-right">
+            <span class="guide-tag" id="tracking-mode-tag">待机</span>
+            <button class="guide-close-btn" id="btn-guide-close" aria-label="关闭手势说明">
+              <span data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <ul class="guide-list">
+          <li class="guide-item" data-gesture="Closed_Fist">
+            <span class="g-icon" data-icon="fist"></span>
+            <div class="g-info">
+              <strong>握拳</strong>
+              <span>聚拢成圣诞树</span>
+            </div>
+          </li>
+          <li class="guide-item" data-gesture="Open_Palm">
+            <span class="g-icon" data-icon="palm"></span>
+            <div class="g-info">
+              <strong>张开手掌</strong>
+              <span>散开为星云</span>
+            </div>
+          </li>
+          <li class="guide-item" data-gesture="Pointing_Up">
+            <span class="g-icon" data-icon="wand"></span>
+            <div class="g-info">
+              <strong>竖起食指</strong>
+              <span>指尖星光拖尾</span>
+            </div>
+          </li>
+          <li class="guide-item" data-gesture="Victory">
+            <span class="g-icon" data-icon="victory"></span>
+            <div class="g-info">
+              <strong>剪刀手</strong>
+              <span>切换主题样式</span>
+            </div>
+          </li>
+          <li class="guide-item" data-gesture="Thumb_Up">
+            <span class="g-icon" data-icon="thumbUp"></span>
+            <div class="g-info">
+              <strong>竖大拇指</strong>
+              <span>点亮树顶与烟花</span>
+            </div>
+          </li>
+          <li class="guide-item" data-gesture="TwoHandsZoom">
+            <span class="g-icon" data-icon="orbitZoom"></span>
+            <div class="g-info">
+              <strong>移动 / 远近</strong>
+              <span>旋转视角与推拉镜头</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Bottom-Right Camera Preview HUD -->
+      <div class="camera-hud hidden" id="camera-hud">
+        <div class="camera-hud-header">
+          <span class="live-dot"></span>
+          <span id="camera-status-text">识别中</span>
+          <button class="hud-mini-btn" id="btn-toggle-cam-view" title="收起/展开" aria-label="收起/展开预览">
+            <span id="cam-toggle-icon" data-icon="minus"></span>
+          </button>
+        </div>
+        <div class="camera-viewport" id="camera-viewport">
+          <video id="webcam-video" autoplay playsinline muted></video>
+          <canvas id="hand-overlay"></canvas>
+          <div class="cam-gesture-chip">
+            <span class="chip-icon" id="cam-chip-icon" data-icon="sparkles"></span>
+            <span id="cam-chip-text">等待手势</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exit Clean Mode Floating Button -->
+      <button class="exit-clean-btn hidden" id="btn-exit-clean">
+        显示界面
+      </button>
+
+      <!-- Editorial Minimal Welcome Overlay -->
+      <div class="welcome-overlay" id="welcome-overlay">
+        <div class="welcome-card">
+          <div class="welcome-kicker">WINTER · 2026</div>
+          <h2 class="welcome-title">Merry Christmas</h2>
+          <p class="welcome-desc">
+            开启前置摄像头，用手势控制屏幕里的圣诞树。<br />
+            画面仅在本地运行，不会上传。
+          </p>
+
+          <div class="welcome-gestures-line">
+            <span>握拳聚拢</span>
+            <span class="sep">·</span>
+            <span>张手散开</span>
+            <span class="sep">·</span>
+            <span>食指画星光</span>
+            <span class="sep">·</span>
+            <span>剪刀手换风格</span>
+          </div>
+
+          <div class="model-progress-wrap hidden" id="model-progress-wrap">
+            <div class="model-progress-meta">
+              <span id="model-progress-label">准备加载...</span>
+              <span id="model-progress-pct">0%</span>
+            </div>
+            <div class="model-progress-track">
+              <div class="model-progress-fill" id="model-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="welcome-actions">
+            <button class="btn-primary" id="btn-start-camera">
+              <span data-icon="camera"></span>
+              <span id="start-camera-label">开启摄像头</span>
+            </button>
+            <button class="btn-secondary" id="btn-demo-mode">
+              <span data-icon="mouse"></span>
+              <span>先用鼠标预览</span>
+            </button>
+          </div>
+
+          <p class="cache-note" id="cache-status-pill">
+            首次开启需加载约 19 MB 识别组件，加载后自动缓存在本地
+          </p>
+          <p class="welcome-error hidden" id="camera-error"></p>
+        </div>
+      </div>
+
+      <!-- Demo Toolbar -->
+      <div class="demo-bar hidden" id="demo-bar">
+        <button class="demo-btn" data-action="gather">
+          <span data-icon="fistSm"></span><span>聚拢</span>
+        </button>
+        <button class="demo-btn" data-action="explode">
+          <span data-icon="palmSm"></span><span>散开</span>
+        </button>
+        <button class="demo-btn" data-action="theme">
+          <span data-icon="victorySm"></span><span>换风格</span>
+        </button>
+        <button class="demo-btn" data-action="celebrate">
+          <span data-icon="thumbUpSm"></span><span>放烟花</span>
+        </button>
+        <button class="demo-btn accent" id="btn-enable-cam-from-demo">
+          <span data-icon="cameraSm"></span><span>摄像头</span>
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
