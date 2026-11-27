@@ -2,6 +2,8 @@
   "name": "shengdan",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://shengdan.liuxiaogang.com",
   "type": "module",
   "scripts": {
     "dev": "vite",

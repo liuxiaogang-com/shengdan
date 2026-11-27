@@ -2,6 +2,8 @@
 
 用手势点亮圣诞树。基于 Three.js、MediaPipe 和 TypeScript 的浏览器端 3D 圣诞互动体验，支持摄像头手势识别，也可以使用鼠标或触屏体验。
 
+项目网址：[shengdan.liuxiaogang.com](https://shengdan.liuxiaogang.com)
+
 ## 功能
 
 - 粒子圣诞树与星云切换、指尖星光拖尾、树顶点亮与庆祝特效。
@@ -77,3 +79,9 @@ public/
 ## 作者
 
 [LXG](https://github.com/liuxiaogang-com)
+
+## 授权
+
+本项目原创代码采用 [MIT License](LICENSE)，版权归属 `Copyright (c) 2026 LXG`。允许使用、修改、分发和商用，需保留版权声明与许可证。
+
+第三方依赖、MediaPipe 模型及 WASM 资源遵循各自的许可证，不因本项目的 MIT 授权而改变。
